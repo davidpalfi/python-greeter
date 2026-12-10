@@ -1,0 +1,19 @@
+{
+  "extraKnownMarketplaces": {
+    "davidpalfi-skills": { "source": { "source": "github", "repo": "davidpalfi/claude-skills" } }
+  },
+  "enabledPlugins": { "dev-workflow@davidpalfi-skills": true },
+  "permissions": {
+    "allow": [
+      "Bash(python3 -m venv .venv)",
+      "Bash(.venv/bin/pip install -r requirements-dev.txt)",
+      "Bash(.venv/bin/python -m pytest *)",
+      "Bash(.venv/bin/python -m pytest)",
+      "Bash(.venv/bin/python -m greeter *)",
+      "Bash(.venv/bin/python -m greeter)",
+      "Bash(git status *)", "Bash(git diff *)", "Bash(git log *)", "Bash(git add *)", "Bash(git commit *)",
+      "Bash(git branch *)", "Bash(git checkout *)", "Bash(git switch *)", "Bash(git show *)",
+      "Bash(python3 tools/workflow/*)"
+    ]
+  }
+}

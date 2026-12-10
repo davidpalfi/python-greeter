@@ -1,0 +1,38 @@
+{
+  "checks": [
+    ".venv/bin/python -m pytest -q"
+  ],
+  "items": [
+    {
+      "id": "T-001",
+      "title": "greet() function",
+      "requirements": [
+        "REQ-001"
+      ],
+      "priority": 1,
+      "depends_on": [],
+      "status": "ready",
+      "verify": [
+        ".venv/bin/python -m pytest -q -k REQ001"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "T-002",
+      "title": "python -m greeter command line",
+      "requirements": [
+        "REQ-002"
+      ],
+      "priority": 2,
+      "depends_on": [
+        "T-001"
+      ],
+      "status": "ready",
+      "verify": [
+        ".venv/bin/python -m pytest -q -k REQ002",
+        ".venv/bin/python -m greeter Alice"
+      ],
+      "notes": ""
+    }
+  ]
+}
