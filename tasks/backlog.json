@@ -78,7 +78,7 @@
       "depends_on": [
         "T-004"
       ],
-      "status": "ready",
+      "status": "in_progress",
       "verify": [
         ".venv/bin/python -m pytest -q -k REQ005",
         ".venv/bin/python -m greeter Alice Bob Carol"
