@@ -61,7 +61,7 @@
       "depends_on": [
         "T-003"
       ],
-      "status": "ready",
+      "status": "in_progress",
       "verify": [
         ".venv/bin/python -m pytest -q -k REQ004",
         ".venv/bin/python -m greeter --greeting Hi Alice"
