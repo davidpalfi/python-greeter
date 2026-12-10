@@ -33,6 +33,23 @@
         ".venv/bin/python -m greeter Alice"
       ],
       "notes": "greeter/__main__.py: argparse with one optional positional NAME (default '' so greet() gives World), prints greet(name), returns 0; prog set to 'python -m greeter' for usage text. tests/test_cli.py runs the CLI via subprocess with sys.executable: one REQ002 test per criterion (name, no arg, --help exit 0 with usage on stdout, two names -> non-zero exit with usage error on stderr and nothing on stdout). Verify: pytest -k REQ002 4 passed; 'python -m greeter Alice' printed 'Hello, Alice!'. Checks: 12 passed. trace.py: no gaps. Reviewer: extra-args exit code is argparse's 2; the criterion only requires non-zero.\nApproved by the reviewer."
+    },
+    {
+      "id": "T-003",
+      "title": "--shout option",
+      "requirements": [
+        "REQ-003"
+      ],
+      "priority": 1,
+      "depends_on": [
+        "T-002"
+      ],
+      "status": "ready",
+      "verify": [
+        ".venv/bin/python -m pytest -q -k REQ003",
+        ".venv/bin/python -m greeter --shout Alice"
+      ],
+      "notes": ""
     }
   ]
 }

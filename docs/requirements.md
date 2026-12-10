@@ -15,3 +15,10 @@ Acceptance criteria:
 - `python -m greeter` with no argument prints `Hello, World!` and exits with code 0.
 - `python -m greeter --help` prints usage text and exits with code 0.
 - More than one name argument prints a usage error to stderr and exits with a non-zero code.
+
+## REQ-003: Shout the greeting
+Serves: UN-1
+Acceptance criteria:
+- `python -m greeter --shout Alice` prints `HELLO, ALICE!` followed by a newline and exits with code 0.
+- `python -m greeter --shout` with no name prints `HELLO, WORLD!` and exits with code 0.
+- Without `--shout`, the output is unchanged: `python -m greeter Alice` still prints `Hello, Alice!`.
