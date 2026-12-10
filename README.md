@@ -20,7 +20,7 @@ greet()          # 'Hello, World!'
 .venv/bin/python -m greeter Alice   # Hello, Alice!
 .venv/bin/python -m greeter         # Hello, World!
 ```
-(Command line not built yet: see T-002 in tasks/backlog.json.)
+`--help` shows usage. More than one name is a usage error (exit code 2).
 
 ## Test
 ```bash

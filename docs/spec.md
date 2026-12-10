@@ -3,14 +3,14 @@
 How the requirements are built. It describes the code as it is, not plans: agents keep it in step with the code.
 
 ## Architecture
-A single Python package, `greeter/`. `greeter/__init__.py` holds `greet()` (REQ-001). The `python -m greeter` entry point in `greeter/__main__.py` (REQ-002) is not built yet.
+A single Python package, `greeter/`. `greeter/__init__.py` holds `greet()` (REQ-001). `greeter/__main__.py` holds the `python -m greeter` entry point (REQ-002): `main(argv=None) -> int` parses arguments with `argparse` and prints `greet(name)`.
 
 ## Data model
 None. No state or storage.
 
 ## Interfaces
 - Python: `greeter.greet(name: str = "") -> str` (REQ-001). Strips leading and trailing whitespace from `name`; an empty or blank name becomes `"World"`. Returns `"Hello, <name>!"`.
-- CLI: `python -m greeter [NAME]`, using `argparse` (planned, REQ-002).
+- CLI: `python -m greeter [NAME]` (REQ-002). One optional positional `NAME` (default empty, so `greet()` gives `World`); prints the greeting and a newline to stdout, exit 0. `--help` prints usage, exit 0. More than one name gives an argparse usage error on stderr, exit 2.
 
 ## Constraints and conventions
 - Python 3.13, standard library only for the code.
