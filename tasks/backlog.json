@@ -61,12 +61,12 @@
       "depends_on": [
         "T-003"
       ],
-      "status": "ready",
+      "status": "done",
       "verify": [
         ".venv/bin/python -m pytest -q -k REQ004",
         ".venv/bin/python -m greeter --greeting Hi Alice"
       ],
-      "notes": ""
+      "notes": "T-004: greet() gained a keyword parameter greeting='Hello' (greeter/__init__.py), so REQ-001 behaviour is unchanged; the CLI adds '--greeting WORD' (default Hello) and passes it through, and --shout still upper-cases the result. tests/test_greeting.py has 3 REQ004 subprocess tests, one per criterion (2 failed before the code; the 'stays Hello' one passed already). Verify: pytest -k REQ004 3 passed; 'python -m greeter --greeting Hi Alice' printed 'Hi, Alice!'. Checks: 18 passed. trace.py: no gaps. Reviewer: --greeting is used as given (not stripped/validated; an empty word gives ', Alice!'); REQ-004 does not say otherwise.\nApproved by the reviewer."
     }
   ]
 }

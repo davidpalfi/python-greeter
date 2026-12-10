@@ -1,9 +1,13 @@
 # Progress
 
 ## Current state
-All three requirements are built. `greeter.greet()` (REQ-001, done) is tested in `tests/test_greet.py`. The command line `python -m greeter [NAME]` (REQ-002, done) is in `greeter/__main__.py`, tested in `tests/test_cli.py` via subprocess. The `--shout` flag (REQ-003) upper-cases the CLI output; tested in `tests/test_shout.py`; T-003 is in review. trace.py reports no gaps. Nothing else is in the backlog.
+All four requirements are built. `greeter.greet(name="", greeting="Hello")` is in `greeter/__init__.py`; REQ-001 is tested in `tests/test_greet.py`. The command line `python -m greeter [NAME]` (REQ-002) is in `greeter/__main__.py`, tested in `tests/test_cli.py` via subprocess. `--shout` (REQ-003) upper-cases the output; tested in `tests/test_shout.py`. `--greeting WORD` (REQ-004) sets the greeting word; tested in `tests/test_greeting.py`; T-004 is in review. trace.py reports no gaps. Nothing else is in the backlog.
 
 ## Recent sessions
+### 2026-12-10, T-004
+- Did: `greeting` keyword on `greet()` (default "Hello") and `--greeting WORD` option in the CLI; 3 REQ004 tests, one per criterion; spec and README updated.
+- Open: `--greeting ""` or a blank word is not specified by REQ-004; it is used as given.
+
 ### 2026-12-10, T-003
 - Did: `--shout` store_true flag in `greeter/__main__.py` (upper-cases `greet()` output); 3 REQ003 tests, one per criterion; spec and README updated.
 - Open: nothing.
