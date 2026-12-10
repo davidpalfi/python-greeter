@@ -34,9 +34,5 @@ def test_REQ002_help_prints_usage_and_exits_zero():
     assert "usage:" in result.stdout.lower()
 
 
-def test_REQ002_more_than_one_name_is_usage_error():
-    result = run_cli("Alice", "Bob")
-    assert result.returncode != 0
-    assert result.stdout == ""
-    assert "usage:" in result.stderr.lower()
-    assert "error" in result.stderr.lower()
+# REQ-002's fourth criterion (usage error for more than one name) is withdrawn
+# and replaced by REQ-005; see tests/test_several_names.py.

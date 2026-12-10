@@ -23,8 +23,9 @@ greet("Alice", greeting="Hi")   # 'Hi, Alice!'
 .venv/bin/python -m greeter --shout Alice   # HELLO, ALICE!
 .venv/bin/python -m greeter --greeting Hi Alice   # Hi, Alice!
 .venv/bin/python -m greeter --greeting Hi --shout # HI, WORLD!
+.venv/bin/python -m greeter Alice Bob Carol   # Hello, Alice, Bob and Carol!
 ```
-`--help` shows usage. More than one name is a usage error (exit code 2).
+`--help` shows usage. Several names are joined with `, `, the last two with ` and `.
 
 ## Test
 ```bash
