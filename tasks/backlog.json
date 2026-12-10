@@ -11,11 +11,11 @@
       ],
       "priority": 1,
       "depends_on": [],
-      "status": "ready",
+      "status": "done",
       "verify": [
         ".venv/bin/python -m pytest -q -k REQ001"
       ],
-      "notes": ""
+      "notes": "greet(name='') in greeter/__init__.py: strip(), fall back to 'World'. Tests in tests/test_greet.py cover all 4 REQ-001 criteria (blank case parametrized incl. tabs/newlines). Verify (pytest -k REQ001: 7 passed) and checks (8 passed) pass. Reviewer: greet(None) is not handled (raises AttributeError); REQ-001 types name as str so I left it.\nApproved by the reviewer."
     },
     {
       "id": "T-002",
