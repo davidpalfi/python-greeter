@@ -1,8 +1,19 @@
-"""Command line: `python -m greeter [--shout] [--greeting WORD] [NAME]` (REQ-002..004)."""
+"""Command line: `python -m greeter [--shout] [--greeting WORD] [NAME ...]` (REQ-002..005)."""
 
 import argparse
 
 from greeter import greet
+
+
+def join_names(names) -> str:
+    """Join names as "A", "A and B", "A, B and C" (REQ-005).
+
+    Each name is stripped; blank names are dropped. No names gives "".
+    """
+    names = [name.strip() for name in names if name.strip()]
+    if len(names) <= 1:
+        return "".join(names)
+    return ", ".join(names[:-1]) + " and " + names[-1]
 
 
 def main(argv=None) -> int:
@@ -11,10 +22,10 @@ def main(argv=None) -> int:
         description="Print a greeting.",
     )
     parser.add_argument(
-        "name",
-        nargs="?",
-        default="",
-        help="name to greet (default: World)",
+        "names",
+        nargs="*",
+        metavar="NAME",
+        help="name(s) to greet (default: World)",
     )
     parser.add_argument(
         "--shout",
@@ -28,7 +39,7 @@ def main(argv=None) -> int:
         help="greeting word to use (default: Hello)",
     )
     args = parser.parse_args(argv)
-    greeting = greet(args.name, greeting=args.greeting)
+    greeting = greet(join_names(args.names), greeting=args.greeting)
     if args.shout:
         greeting = greeting.upper()
     print(greeting)
