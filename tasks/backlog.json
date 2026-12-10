@@ -11,7 +11,7 @@
       ],
       "priority": 1,
       "depends_on": [],
-      "status": "ready",
+      "status": "in_progress",
       "verify": [
         ".venv/bin/python -m pytest -q -k REQ001"
       ],
