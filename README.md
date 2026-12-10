@@ -8,12 +8,19 @@ python3 -m venv .venv
 .venv/bin/pip install -r requirements-dev.txt
 ```
 
+## Use from Python
+```python
+from greeter import greet
+greet("Alice")   # 'Hello, Alice!'
+greet()          # 'Hello, World!'
+```
+
 ## Run
 ```bash
 .venv/bin/python -m greeter Alice   # Hello, Alice!
 .venv/bin/python -m greeter         # Hello, World!
 ```
-(Not built yet: see tasks/backlog.json.)
+(Command line not built yet: see T-002 in tasks/backlog.json.)
 
 ## Test
 ```bash

@@ -3,13 +3,13 @@
 How the requirements are built. It describes the code as it is, not plans: agents keep it in step with the code.
 
 ## Architecture
-A single Python package, `greeter/`. Currently only `greeter/__init__.py` (a docstring) exists; `greet()` (REQ-001) and the `python -m greeter` entry point in `greeter/__main__.py` (REQ-002) are not built yet.
+A single Python package, `greeter/`. `greeter/__init__.py` holds `greet()` (REQ-001). The `python -m greeter` entry point in `greeter/__main__.py` (REQ-002) is not built yet.
 
 ## Data model
 None. No state or storage.
 
 ## Interfaces
-- Python: `greeter.greet(name: str = "") -> str` (planned, REQ-001).
+- Python: `greeter.greet(name: str = "") -> str` (REQ-001). Strips leading and trailing whitespace from `name`; an empty or blank name becomes `"World"`. Returns `"Hello, <name>!"`.
 - CLI: `python -m greeter [NAME]`, using `argparse` (planned, REQ-002).
 
 ## Constraints and conventions
