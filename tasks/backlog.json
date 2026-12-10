@@ -44,12 +44,12 @@
       "depends_on": [
         "T-002"
       ],
-      "status": "ready",
+      "status": "blocked",
       "verify": [
         ".venv/bin/python -m pytest -q -k REQ003",
         ".venv/bin/python -m greeter --shout Alice"
       ],
-      "notes": ""
+      "notes": "Blocked before any code change: in the unattended session every python command was refused with 'This command requires approval': '.venv/bin/python -m pytest -q', '.venv/bin/python -m greeter Alice' and 'python3 tools/workflow/set_status.py ...', although .claude/settings.json allows all three patterns (git, ls and cat ran fine). Without running the suite I can't do the baseline test run, test-first work, the verify steps or the checks. Status and this note were set by hand-editing only this item's status and notes, because set_status.py could not run. Likely cause: an ask/deny rule in user or local settings, or the session's permission mode, overriding the project allow list. Fix the permissions, then set back to ready.\nThe implementer was denied 7 command(s). Not covered by an allow rule in .claude/settings.json: `cd /Users/macbook/src/python-greeter-night`, `Bash: .venv/bin/python -m pytest -q`, `Bash: .venv/bin/python -m pytest -q tests`, `Bash: .venv/bin/python -m greeter Alice`, `Bash: python3 tools/workflow/set_status.py T-003 blocked --note \"Blocked before any change: in this unattended sessio...`, `Bash: git add tasks/backlog.json && git commit -q -m \"T-003: blocked, python commands refused in unattended session\n\n...`, `Bash: git add tasks/backlog.json`. The full commands are in the log."
     }
   ]
 }
