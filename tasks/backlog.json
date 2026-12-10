@@ -78,12 +78,12 @@
       "depends_on": [
         "T-004"
       ],
-      "status": "in_review",
+      "status": "done",
       "verify": [
         ".venv/bin/python -m pytest -q -k REQ005",
         ".venv/bin/python -m greeter Alice Bob Carol"
       ],
-      "notes": "Planner: REQ-002's criterion 4 (usage error for more than one name) is withdrawn and replaced by REQ-005, so test_REQ002_more_than_one_name_is_usage_error in tests/test_cli.py must be removed or replaced. That is an approved change, not a weakened test.\nT-005: CLI positional is now nargs='*' (metavar NAME); join_names() in greeter/__main__.py strips each name, drops blanks and joins as 'A', 'A and B', 'A, B and C'; the result goes to greet() unchanged, so --greeting/--shout apply. greet() is unchanged. tests/test_several_names.py has 6 REQ005 subprocess tests (two/three/four names, one name, no name, options); 4 failed before the code, the one/no-name ones passed already. Removed test_REQ002_more_than_one_name_is_usage_error from tests/test_cli.py as the planner's note approved (REQ-002 criterion 4 withdrawn). Verify: pytest -k REQ005 6 passed; 'python -m greeter Alice Bob Carol' printed 'Hello, Alice, Bob and Carol!'. Checks: 23 passed. trace.py: no gaps. Reviewer: blank names among several (e.g. '' Bob) are dropped, giving 'Hello, Bob!'; REQ-005 does not specify this. Moved the setup entry from progress.md to new tasks/progress-archive.md."
+      "notes": "Planner: REQ-002's criterion 4 (usage error for more than one name) is withdrawn and replaced by REQ-005, so test_REQ002_more_than_one_name_is_usage_error in tests/test_cli.py must be removed or replaced. That is an approved change, not a weakened test.\nT-005: CLI positional is now nargs='*' (metavar NAME); join_names() in greeter/__main__.py strips each name, drops blanks and joins as 'A', 'A and B', 'A, B and C'; the result goes to greet() unchanged, so --greeting/--shout apply. greet() is unchanged. tests/test_several_names.py has 6 REQ005 subprocess tests (two/three/four names, one name, no name, options); 4 failed before the code, the one/no-name ones passed already. Removed test_REQ002_more_than_one_name_is_usage_error from tests/test_cli.py as the planner's note approved (REQ-002 criterion 4 withdrawn). Verify: pytest -k REQ005 6 passed; 'python -m greeter Alice Bob Carol' printed 'Hello, Alice, Bob and Carol!'. Checks: 23 passed. trace.py: no gaps. Reviewer: blank names among several (e.g. '' Bob) are dropped, giving 'Hello, Bob!'; REQ-005 does not specify this. Moved the setup entry from progress.md to new tasks/progress-archive.md.\nApproved by the reviewer."
     }
   ]
 }
