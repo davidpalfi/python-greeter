@@ -1,4 +1,4 @@
-"""Command line: `python -m greeter [NAME]` (REQ-002)."""
+"""Command line: `python -m greeter [--shout] [NAME]` (REQ-002, REQ-003)."""
 
 import argparse
 
@@ -16,8 +16,16 @@ def main(argv=None) -> int:
         default="",
         help="name to greet (default: World)",
     )
+    parser.add_argument(
+        "--shout",
+        action="store_true",
+        help="print the greeting in upper case",
+    )
     args = parser.parse_args(argv)
-    print(greet(args.name))
+    greeting = greet(args.name)
+    if args.shout:
+        greeting = greeting.upper()
+    print(greeting)
     return 0
 
 
