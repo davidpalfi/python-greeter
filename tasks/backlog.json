@@ -67,6 +67,23 @@
         ".venv/bin/python -m greeter --greeting Hi Alice"
       ],
       "notes": "T-004: greet() gained a keyword parameter greeting='Hello' (greeter/__init__.py), so REQ-001 behaviour is unchanged; the CLI adds '--greeting WORD' (default Hello) and passes it through, and --shout still upper-cases the result. tests/test_greeting.py has 3 REQ004 subprocess tests, one per criterion (2 failed before the code; the 'stays Hello' one passed already). Verify: pytest -k REQ004 3 passed; 'python -m greeter --greeting Hi Alice' printed 'Hi, Alice!'. Checks: 18 passed. trace.py: no gaps. Reviewer: --greeting is used as given (not stripped/validated; an empty word gives ', Alice!'); REQ-004 does not say otherwise.\nApproved by the reviewer."
+    },
+    {
+      "id": "T-005",
+      "title": "Greet several names",
+      "requirements": [
+        "REQ-005"
+      ],
+      "priority": 1,
+      "depends_on": [
+        "T-004"
+      ],
+      "status": "ready",
+      "verify": [
+        ".venv/bin/python -m pytest -q -k REQ005",
+        ".venv/bin/python -m greeter Alice Bob Carol"
+      ],
+      "notes": "Planner: REQ-002's criterion 4 (usage error for more than one name) is withdrawn and replaced by REQ-005, so test_REQ002_more_than_one_name_is_usage_error in tests/test_cli.py must be removed or replaced. That is an approved change, not a weakened test."
     }
   ]
 }
