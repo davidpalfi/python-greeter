@@ -38,3 +38,7 @@ greet("Alice", greeting="Hi")   # 'Hi, Alice!'
 ```bash
 .venv/bin/python -m pytest -q
 ```
+
+## License
+
+MIT. See [LICENSE](LICENSE).
