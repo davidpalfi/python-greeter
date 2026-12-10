@@ -22,3 +22,10 @@ Acceptance criteria:
 - `python -m greeter --shout Alice` prints `HELLO, ALICE!` followed by a newline and exits with code 0.
 - `python -m greeter --shout` with no name prints `HELLO, WORLD!` and exits with code 0.
 - Without `--shout`, the output is unchanged: `python -m greeter Alice` still prints `Hello, Alice!`.
+
+## REQ-004: Choose the greeting word
+Serves: UN-1
+Acceptance criteria:
+- `python -m greeter --greeting Hi Alice` prints `Hi, Alice!` followed by a newline and exits with code 0.
+- `python -m greeter --greeting Hi --shout` prints `HI, WORLD!` and exits with code 0.
+- Without `--greeting`, the greeting word stays `Hello`: `python -m greeter Alice` still prints `Hello, Alice!`.
